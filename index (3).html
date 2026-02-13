@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feliz San Valentín ❤️</title>
+    <style>
+        :root {
+            --primary-color: #ff4d6d;
+            --secondary-color: #ff758f;
+            --bg-gradient: linear-gradient(135deg, #ffafbd 0%, #ffc3a0 100%);
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--bg-gradient);
+            overflow: hidden;
+        }
+
+        /* Corazones cayendo */
+        .heart-particle {
+            position: absolute;
+            top: -10%;
+            color: rgba(255, 77, 109, 0.6);
+            user-select: none;
+            pointer-events: none;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(110vh) rotate(360deg); }
+        }
+
+        /* Tarjeta principal */
+        .card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            text-align: center;
+            max-width: 400px;
+            width: 90%;
+            z-index: 10;
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+
+        .step {
+            display: none;
+            animation: fadeIn 0.8s ease-in-out;
+        }
+
+        .step.active {
+            display: block;
+        }
+
+        h1 { color: var(--primary-color); font-size: 1.8rem; }
+        p { color: #555; line-height: 1.6; font-size: 1.1rem; }
+
+        button {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: transform 0.2s, background 0.3s;
+            margin-top: 20px;
+        }
+
+        button:hover {
+            background: var(--secondary-color);
+            transform: scale(1.05);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .signature {
+            font-style: italic;
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-top: 15px;
+            display: block;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <div class="step active" id="step1">
+            <h1>Feliz San Valentín ❤️</h1>
+            <p>Desde que llegaste a mi vida, todo cambió para mejor.</p>
+            <button onclick="nextStep(2)">Siguiente ✨</button>
+        </div>
+
+        <div class="step" id="step2">
+            <h1>Eres especial</h1>
+            <p>Tu sonrisa ilumina mis días y tu abrazo es mi lugar favorito en el mundo.</p>
+            <button onclick="nextStep(3)">Siguiente ✨</button>
+        </div>
+
+        <div class="step" id="step3">
+            <h1>Siempre contigo</h1>
+            <p>Aunque este San Valentín no podamos estar juntos, tú siempre estarás en mi corazón ❤️</p>
+            <button onclick="nextStep(4)">Siguiente ✨</button>
+        </div>
+
+        <div class="step" id="step4">
+            <h1>Mi Promesa</h1>
+            <p>Gracias por ser mi compañera, mi paz y mi felicidad. Prometo seguir construyendo recuerdos hermosos contigo.</p>
+            <span class="signature">Con todo mi amor, Adrian</span>
+        </div>
+    </div>
+
+    <script>
+        function nextStep(stepNumber) {
+            // Ocultar todos los pasos
+            document.querySelectorAll('.step').forEach(step => {
+                step.classList.remove('active');
+            });
+            // Mostrar el paso actual
+            document.getElementById('step' + stepNumber).classList.add('active');
+        }
+
+        // Generador de corazones cayendo
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart-particle');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.fontSize = Math.random() * 20 + 10 + 'px';
+            heart.style.animationDuration = Math.random() * 3 + 2 + 's';
+            heart.style.opacity = Math.random();
+            
+            document.body.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 5000);
+        }
+
+        setInterval(createHeart, 300);
+    </script>
+</body>
+</html>
